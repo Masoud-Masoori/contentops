@@ -1,0 +1,233 @@
+AI:
+  keywords:
+  - artificial intelligence
+  - large language model
+  - llm
+  - agent
+  - rag
+  - fine-tuning
+  - agi
+  - multimodal
+  - inference
+  - claude
+  - gpt
+  - gemini
+  - ollama
+  - anthropic
+  - openai
+  - mistral
+  - grok
+  - xai
+  viral_threshold: 70
+  sources:
+  - type: hn
+    top_n: 30
+  - type: reddit_rss
+    subreddit: artificial
+  - type: reddit_rss
+    subreddit: LocalLLaMA
+  - type: reddit_rss
+    subreddit: MachineLearning
+  - type: reddit_rss
+    subreddit: singularity
+  - type: gh_trending
+    language: python
+    since: daily
+  - type: rss
+    name: TechCrunch AI
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+  - type: rss
+    name: VentureBeat AI
+    url: https://venturebeat.com/category/ai/feed/
+  - type: rss
+    name: The Verge AI
+    url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+  - type: rss
+    name: Ars Technica AI
+    url: https://arstechnica.com/ai/feed/
+  - type: rss
+    name: Wired AI
+    url: https://www.wired.com/feed/tag/ai/latest/rss
+  - type: rss
+    name: MIT Technology Review AI
+    url: https://www.technologyreview.com/topic/artificial-intelligence/feed
+  - type: rss
+    name: Semafor Technology
+    url: https://www.semafor.com/feed/technology
+  - type: rss
+    name: Anthropic Blog
+    url: https://www.anthropic.com/news/rss.xml
+  - type: rss
+    name: OpenAI Blog
+    url: https://openai.com/blog/rss.xml
+  - type: rss
+    name: Google DeepMind Blog
+    url: https://deepmind.google/blog/rss.xml
+  - type: rss
+    name: HuggingFace Blog
+    url: https://huggingface.co/blog/feed.xml
+  - type: rss
+    name: Meta AI Blog
+    url: https://ai.meta.com/blog/rss/
+  auto_publish: true
+  scrape_interval_minutes: 720
+  target_channels: []
+cybersecurity:
+  keywords:
+  - cve
+  - vulnerability
+  - breach
+  - exploit
+  - ransomware
+  - zero-day
+  - security
+  - malware
+  - apt
+  - unauthorized
+  - data leak
+  - prompt injection
+  - jailbreak
+  viral_threshold: 70
+  sources:
+  - type: hn
+    top_n: 30
+  - type: reddit_rss
+    subreddit: netsec
+  - type: reddit_rss
+    subreddit: cybersecurity
+  - type: rss
+    name: Krebs on Security
+    url: https://krebsonsecurity.com/feed/
+  - type: rss
+    name: Bleeping Computer
+    url: https://www.bleepingcomputer.com/feed/
+  - type: rss
+    name: TechRadar Pro Security
+    url: https://www.techradar.com/rss/pro/security
+  - type: rss
+    name: The Hacker News
+    url: https://feeds.feedburner.com/TheHackersNews
+  - type: rss
+    name: Dark Reading
+    url: https://www.darkreading.com/rss.xml
+  - type: rss
+    name: SecurityWeek
+    url: https://feeds.feedburner.com/securityweek
+  - type: rss
+    name: The Record (Recorded Future)
+    url: https://therecord.media/feed/
+  - type: rss
+    name: CISA Cybersecurity Advisories
+    url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+  auto_publish: true
+  scrape_interval_minutes: 720
+  target_channels: []
+education:
+  keywords:
+  - architecture
+  - workflow
+  - framework
+  - pipeline
+  - explained
+  - how to
+  - ' vs '
+  - ' versus '
+  - deep dive
+  - guide
+  - tutorial
+  - anatomy
+  - illustrated
+  - visual guide
+  - step by step
+  - introduction to
+  - primer
+  - cheatsheet
+  - agent
+  - rag
+  - fine-tuning
+  - retrieval
+  - embedding
+  - context window
+  - memory
+  - prompt engineering
+  - tool use
+  - multi-agent
+  - layers
+  - stages
+  - components
+  viral_threshold: 50
+  scrape_interval_minutes: 720
+  auto_publish: true
+  sources:
+  - type: rss
+    name: Latent Space (Swyx)
+    url: https://www.latent.space/feed
+  - type: rss
+    name: Hugging Face Blog
+    url: https://huggingface.co/blog/feed.xml
+  - type: rss
+    name: Phil Schmid
+    url: https://www.philschmid.de/rss
+  - type: rss
+    name: Jay Alammar (visualizing ML)
+    url: https://jalammar.github.io/feed.xml
+  - type: rss
+    name: Eugene Yan (applied ML)
+    url: https://eugeneyan.com/feed.xml
+  - type: rss
+    name: Simon Willison
+    url: https://simonwillison.net/atom/everything/
+  - type: rss
+    name: Sebastian Raschka (Magazine)
+    url: https://magazine.sebastianraschka.com/feed
+  - type: rss
+    name: Chip Huyen
+    url: https://huyenchip.com/feed.xml
+  - type: rss
+    name: LangChain Blog
+    url: https://blog.langchain.dev/rss/
+  - type: rss
+    name: Anthropic Engineering
+    url: https://www.anthropic.com/engineering/rss.xml
+  - type: rss
+    name: OpenAI Research
+    url: https://openai.com/research/rss.xml
+  - type: hn
+    top_n: 30
+  target_channels: []
+tech_breaking:
+  keywords:
+  - artificial intelligence
+  - ai chip
+  - gpu shortage
+  - openai
+  - anthropic
+  - nvidia
+  - google ai
+  - microsoft ai
+  - meta ai
+  - antitrust
+  - regulation
+  - cybersecurity
+  - data breach
+  - cyberattack
+  viral_threshold: 75
+  sources:
+  - type: rss
+    name: Reuters Technology
+    url: https://www.reutersagency.com/feed/?best-sectors=tech
+  - type: rss
+    name: CNBC Technology
+    url: https://www.cnbc.com/id/19854910/device/rss/rss.html
+  - type: rss
+    name: BBC Technology
+    url: https://feeds.bbci.co.uk/news/technology/rss.xml
+  - type: rss
+    name: Axios Technology
+    url: https://api.axios.com/feed/technology
+  - type: rss
+    name: Platformer (Casey Newton)
+    url: https://www.platformer.news/feed
+  auto_publish: true
+  scrape_interval_minutes: 720
+  target_channels: []

@@ -1,0 +1,28 @@
+ContentOps
+Copyright 2026 ContentOps Contributors
+
+This product includes software developed by the ContentOps Contributors.
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file for the
+full license text.
+
+---------------------------------------------------------------------------
+Third-party components
+---------------------------------------------------------------------------
+
+This project depends on third-party open-source packages that are downloaded
+at install time and are NOT redistributed in this repository. Each remains
+under its own license. Notable runtime dependencies (see pyproject.toml for
+the authoritative list):
+
+  feedparser, requests, beautifulsoup4, pyyaml, openai (Python SDK),
+  python-dotenv, typer, rich, fastapi, uvicorn, winotify.
+
+The optional video-rendering layer under data/remotion_renders/ uses
+Remotion (https://www.remotion.dev/). Remotion has its own license terms,
+including conditions for commercial use by larger companies — review them
+before using the rendering layer in a commercial setting.
+
+This tool can automate posting to third-party social platforms. Those
+platforms' Terms of Service govern your use of them; this project does not
+grant any rights to them. See "Responsible use" in README.md.

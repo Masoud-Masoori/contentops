@@ -1,0 +1,95 @@
+# ---------------------------------------------------------------------------
+# ContentOps .gitignore
+#
+# IMPORTANT: data/ holds runtime state, scraped content, generated media,
+# credentials, and browser profiles. It is IGNORED WHOLESALE. The ONLY data/
+# content tracked in this repo is the Remotion render template (see the
+# explicit un-ignore at the bottom). Never force-add anything else under data/.
+# ---------------------------------------------------------------------------
+
+# Secrets & local config
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+**/secrets.json
+
+# Runtime data, scraped content, generated media, credentials
+data/
+var/
+
+# Browser automation profiles / sessions (may contain logged-in cookies)
+**/browser_profiles/
+**/chrome_profile*/
+**/*session*.json
+!**/*session*.example.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv*/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Remotion
+node_modules/
+.remotion/
+out/
+
+# Models / large binaries (never commit weights)
+models/
+*.gguf
+*.safetensors
+*.bin
+*.ckpt
+*.pt
+*.onnx
+
+# Media artifacts
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.gif
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.log
+*.tmp
+
+# ---------------------------------------------------------------------------
+# Explicit un-ignore: the Remotion render template is the one tracked subtree
+# under data/. Its source files (TS/React/JSON) ship with the repo so the
+# video layer is runnable out of the box.
+# ---------------------------------------------------------------------------
+!data/
+data/*
+!data/remotion_renders/
+data/remotion_renders/*
+!data/remotion_renders/openai-security-explainer/
+!data/remotion_renders/openai-security-explainer/**
+!data/README.md
+
+# ...but never the Remotion node_modules or render outputs
+data/remotion_renders/openai-security-explainer/node_modules/
+data/remotion_renders/openai-security-explainer/out/

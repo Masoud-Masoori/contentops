@@ -1,0 +1,52 @@
+# Influencer watchlist — creators whose style and content we track.
+#
+# For each creator:
+#   - YouTube channel_id OR handle (for RSS feed)
+#   - Twitter handle (for future API integration)
+#   - what to learn from them (lane)
+#
+# The RSS feed for a YouTube channel is:
+#   https://www.youtube.com/feeds/videos.xml?channel_id=UCxxx
+# If you only have a handle (@creator), resolve to channel_id via:
+#   https://www.youtube.com/@creator -> view source -> search 'channelId'
+#
+# On scrape we fetch new videos, pull transcripts via yt-dlp, and extract
+# a "pattern" with the local LLM — hook archetype, pacing, CTA style.
+# Patterns are stored in data/learned_patterns/ as JSON and indexed for
+# retrieval when generating our own scripts.
+
+creators:
+  - name: Alex Hormozi
+    handle: "@AlexHormozi"
+    channel_id: UCp_0eSFNxYhiW6YNF4dpUiA
+    lane: business_hook
+    niches: [business, sales, marketing]
+    notes: "Dense value-first hooks; contrarian framing; 'here's why X is wrong' patterns"
+
+  - name: Greg Isenberg
+    handle: "@gregisenberg"
+    channel_id: UCPjNBjflYl0-HQtUDQfqJ_Q
+    lane: ai_startup_explainer
+    niches: [AI, startup, no-code]
+    notes: "AI trends + startup ideas explained in 10min deep dives"
+
+  - name: Matt Wolfe
+    handle: "@mreflow"
+    channel_id: UChpleBmo18P08aKCIgti38g
+    lane: ai_news_digest
+    niches: [AI, tech]
+    notes: "Weekly AI tool roundups + automation demos"
+
+  - name: Nas Daily
+    handle: "@nasdaily"
+    channel_id: UCw1cXgJlcpf5W9Kl-mkggCA
+    lane: 60s_storytelling
+    niches: [travel, culture, human-interest]
+    notes: "60-second vertical, strong opener + clear structure + payoff"
+
+# Tuning: how aggressively to scrape
+settings:
+  check_interval_hours: 6     # scrape influencer feeds every N hours
+  max_videos_per_scrape: 5     # per creator, per scrape
+  min_duration_sec: 60         # skip <60s shorts
+  max_duration_sec: 1800       # skip >30min long-form
