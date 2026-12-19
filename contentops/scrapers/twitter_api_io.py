@@ -1,10 +1,8 @@
-"""TwitterAPI.io plugin — the cheap X/Twitter data source ($3 replaces $100 of official API).
+"""Read X timelines, search results and lists via the TwitterAPI.io interface.
 
-TwitterAPI.io is the 2026 drop-in for the official X API:
-  - Sub-second latency
-  - No auth flow — just an API key
-  - REST + WebSocket endpoints
-  - $0.15 per 1000 tweets (vs X Pro at ~$5,000/mo for comparable volume)
+Set BLIPBIRD_API_KEY for paid reads. The legacy TWITTERAPI_IO_KEY is only
+sent to its original host. This scraper reads one page per source and applies
+the limit locally. It does not authorize publishing.
 
 This plugin supports three modes via the niches.yaml `sources` entry:
 
@@ -26,7 +24,7 @@ This plugin supports three modes via the niches.yaml `sources` entry:
     list_id: 1234567890
     limit: 50
 
-Docs: https://docs.twitterapi.io/api-reference
+Docs: https://blipbird.com/docs/twitterapi-io
 """
 from __future__ import annotations
 
@@ -41,11 +39,11 @@ from .base import BaseScraper, ScrapedItem, register_scraper
 
 @register_scraper
 class TwitterApiIoScraper(BaseScraper):
-    """X/Twitter via TwitterAPI.io. Requires TWITTERAPI_IO_KEY env var."""
+    """Read-only X source with provider-specific credentials."""
 
     TYPE = "twitter"
     REQUIRES_AUTH = True
-    AUTH_ENV_KEY = "TWITTERAPI_IO_KEY"
+    AUTH_ENV_KEY = "BLIPBIRD_API_KEY"
     CONFIG_SCHEMA = {
         "mode":   {"type": "enum", "required": True,
                    "options": ["user_timeline", "search", "list"]},
@@ -61,23 +59,30 @@ class TwitterApiIoScraper(BaseScraper):
 
     BASE = "https://api.twitterapi.io"
 
-    def _headers(self) -> dict[str, str]:
-        key = os.environ.get(self.AUTH_ENV_KEY, "").strip()
-        if not key:
-            raise RuntimeError(f"{self.AUTH_ENV_KEY} not set")
-        return {"x-api-key": key, "User-Agent": "contentops/1.0"}
-
     def _call(self, path: str, params: dict[str, Any]) -> dict[str, Any]:
-        """One GET with bounded retry. Returns {} on any failure."""
+        """Fetch one page without forwarding credentials to a different host."""
+        key = os.environ.get(self.AUTH_ENV_KEY, "").strip()
+        base = "https://api.blipbird.com" if key else self.BASE
+        if not key:
+            key = os.environ.get("TWITTERAPI_IO_KEY", "").strip()
+        if not key:
+            self.log("skip: set BLIPBIRD_API_KEY for X reads")
+            return {}
         try:
-            r = requests.get(f"{self.BASE}{path}", headers=self._headers(),
-                             params=params, timeout=20)
+            r = requests.get(f"{base}{path}", params=params, timeout=20,
+                             headers={"x-api-key": key, "User-Agent": "contentops/1.0"},
+                             allow_redirects=False)
             if r.status_code != 200:
-                self.log(f"{path} returned {r.status_code}: {r.text[:200]}")
+                self.log(f"{path} returned {r.status_code}")
                 return {}
-            return r.json()
-        except Exception as ex:
-            self.log(f"{path} crashed: {ex}")
+            data = r.json()
+            if (not isinstance(data, dict) or data.get("error")
+                    or data.get("status") in ("error", "failed")):
+                self.log(f"{path} returned an API error")
+                return {}
+            return data
+        except (requests.RequestException, ValueError) as ex:
+            self.log(f"{path} failed: {type(ex).__name__}")
             return {}
 
     def _tweet_to_item(self, t: dict[str, Any]) -> ScrapedItem | None:
@@ -98,7 +103,7 @@ class TwitterApiIoScraper(BaseScraper):
         except Exception:
             pass  # keep raw string on parse fail
         # Media: prefer video thumbnail, fall back to first photo
-        media = t.get("extendedEntities", {}).get("media") or t.get("entities", {}).get("media") or []
+        media = (t.get("extendedEntities") or {}).get("media") or (t.get("entities") or {}).get("media") or []
         img = None
         for m in media:
             if m.get("type") == "photo":
@@ -128,11 +133,6 @@ class TwitterApiIoScraper(BaseScraper):
         )
 
     def fetch(self, src_cfg: dict[str, Any], since: datetime | None = None) -> list[ScrapedItem]:
-        try:
-            _ = self._headers()  # raises if no API key
-        except RuntimeError as ex:
-            self.log(f"skip: {ex}")
-            return []
         mode = src_cfg.get("mode", "search")
         limit = int(src_cfg.get("limit", 30))
         min_likes = int(src_cfg.get("min_likes", 0))
@@ -144,26 +144,31 @@ class TwitterApiIoScraper(BaseScraper):
                 return []
             data = self._call("/twitter/user/last_tweets",
                               {"userName": handle, "includeReplies": "false", "cursor": ""})
-            tweets = data.get("tweets") or data.get("data") or []
         elif mode == "search":
             query = src_cfg.get("query", "")
             if not query:
                 return []
             data = self._call("/twitter/tweet/advanced_search",
                               {"query": query, "queryType": "Latest"})
-            tweets = data.get("tweets") or []
         elif mode == "list":
             list_id = src_cfg.get("list_id", "")
             if not list_id:
                 return []
             data = self._call("/twitter/list/tweets", {"listId": list_id})
-            tweets = data.get("tweets") or []
         else:
             self.log(f"unknown mode: {mode}")
             return []
 
+        tweets = data.get("tweets", data.get("data"))
+        if isinstance(tweets, dict):
+            tweets = tweets.get("tweets")
+        if not isinstance(tweets, list):
+            return []
+
         out: list[ScrapedItem] = []
         for t in tweets[:limit]:
+            if not isinstance(t, dict):
+                continue
             item = self._tweet_to_item(t)
             if item is None:
                 continue
